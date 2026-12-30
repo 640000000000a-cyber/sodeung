@@ -60,14 +60,64 @@ main>section[hidden]{display:none}
 .stage{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:4px;position:relative}
 .rab{width:min(43vw,190px);position:relative;margin-bottom:-9px}
 .rab svg{width:100%}
-.hop{animation:hop .5s}
-@keyframes hop{40%{transform:translateY(-16px) scale(1.03,.98)}}
+/* 토끼 동작. 좌표는 그림(200×210) 안의 px */
+.R{transform-origin:50% 100%}.rH{transform-origin:100px 160px}.rL{transform-origin:78px 84px}.rR{transform-origin:122px 84px}.up .aL{transform-origin:50px 172px}.up .aR{transform-origin:150px 172px}.front .aL{transform-origin:62px 190px}.front .aR{transform-origin:138px 190px}
+[data-mv=jump] .R{animation:m-jump .55s 2}
+@keyframes m-jump{0%,100%{transform:none}18%{transform:scale(1.1,.86)}50%{transform:translateY(-26px) scale(.95,1.06)}85%{transform:scale(1.06,.93)}}
+[data-mv=jump] .rL,[data-mv=stretch] .rL{animation:m-el .55s 2}[data-mv=jump] .rR,[data-mv=stretch] .rR{animation:m-er .55s 2}
+@keyframes m-el{50%{transform:rotate(-16deg)}}@keyframes m-er{50%{transform:rotate(16deg)}}
+[data-mv=spin] .R{animation:m-spin .6s linear 2}
+@keyframes m-spin{0%,100%{transform:scaleX(1)}25%{transform:translateY(-6px) scaleX(.08)}50%{transform:translateY(-10px) scaleX(-1)}75%{transform:translateY(-6px) scaleX(.08)}}
+[data-mv=dance] .R{animation:m-dance .5s ease-in-out 4}
+@keyframes m-dance{0%,100%{transform:none}25%{transform:translateX(-9px) rotate(-8deg)}50%{transform:scale(1.04,.94)}75%{transform:translateX(9px) rotate(8deg)}}
+[data-mv=dance] .aL{animation:m-aup .5s 4}[data-mv=dance] .aR{animation:m-adn .5s 4}
+@keyframes m-aup{25%{transform:rotate(38deg)}}@keyframes m-adn{75%{transform:rotate(-38deg)}}
+[data-mv=dance] .p1{animation:m-note 1s ease-out 2}[data-mv=dance] .p2{animation:m-note 1s .5s ease-out 2 both}
+@keyframes m-note{0%{transform:translateY(26px);opacity:0}30%{opacity:1}100%{transform:translateY(-40px);opacity:0}}
+[data-mv=wave] .aR{animation:m-wave .4s ease-in-out 4}[data-mv=wave] .rH{animation:m-tilt 1.6s}
+@keyframes m-wave{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(16deg)}}@keyframes m-tilt{20%,80%{transform:rotate(-8deg)}}
+[data-mv=flip] .R{animation:m-flip 1.2s ease-in-out;transform-origin:50% 58%}
+@keyframes m-flip{0%{transform:none}15%{transform:translateY(8px) scale(1.08,.86)}50%{transform:translateY(-34px) rotate(180deg) scale(.86)}82%{transform:rotate(360deg)}90%{transform:rotate(360deg) scale(1.08,.9)}100%{transform:rotate(360deg)}}
+[data-mv=ears] .rL{animation:m-fl .3s 5}[data-mv=ears] .rR{animation:m-fr .3s .1s 4}
+@keyframes m-fl{50%{transform:rotate(-34deg) scaleY(.86)}}@keyframes m-fr{50%{transform:rotate(34deg) scaleY(.86)}}
+[data-mv=heart] .p1{animation:m-heart 1.9s both;transform-origin:100px 176px}[data-mv=heart] .rH{animation:m-sway .95s ease-in-out 2}
+@keyframes m-heart{0%{transform:scale(0)}25%{transform:scale(1.2)}40%{transform:scale(.95)}55%{transform:scale(1.15)}70%{transform:scale(1)}100%{transform:scale(1.05)}}@keyframes m-sway{0%,100%{transform:none}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+[data-mv=peek] .R{animation:m-peek 2s ease-in-out}
+@keyframes m-peek{0%,100%{transform:none}18%,30%{transform:translateY(100%)}42%,62%{transform:translateY(58%)}70%{transform:translateY(66%)}82%{transform:translateY(-12%) scale(.97,1.05)}}
+[data-mv=pound] .p1{animation:m-pound .7s 3;transform-origin:128px 182px}[data-mv=pound] .p2{animation:m-dough .7s 3;transform-origin:171px 198px}[data-mv=pound] .aR{animation:m-parm .7s 3}
+@keyframes m-pound{0%,100%{transform:rotate(0)}45%{transform:rotate(-66deg)}70%,80%{transform:rotate(0)}}@keyframes m-dough{0%,65%,100%{transform:none}74%{transform:scale(1.25,.5)}85%{transform:scale(.9,1.3)}}@keyframes m-parm{45%{transform:translateY(-12px) rotate(-14deg)}}
+[data-mv=clap] .aL{animation:m-cl .3s 5}[data-mv=clap] .aR{animation:m-cr .3s 5}[data-mv=clap] .p1{animation:m-spark .3s 5}[data-mv=clap] .R{animation:m-bob .3s 5}
+@keyframes m-cl{0%,100%{transform:translateX(-14px)}50%{transform:translateX(16px)}}@keyframes m-cr{0%,100%{transform:translateX(14px)}50%{transform:translateX(-16px)}}@keyframes m-spark{0%,35%,100%{opacity:0}50%,75%{opacity:1}}@keyframes m-bob{50%{transform:translateY(-5px)}}
+[data-mv=shy] .aL{animation:m-sl 2s both}[data-mv=shy] .aR{animation:m-sr 2s both}[data-mv=shy] .rH{animation:m-sway .5s 4}
+@keyframes m-sl{0%,100%{transform:none}20%,68%{transform:translate(-4px,-54px) rotate(-10deg)}80%{transform:translate(-14px,-34px)}}@keyframes m-sr{0%,100%{transform:none}20%,68%{transform:translate(4px,-54px) rotate(10deg)}80%{transform:translate(14px,-34px)}}
+[data-mv=stretch] .R{animation:m-str 1.7s ease-in-out}
+@keyframes m-str{0%,100%{transform:none}15%{transform:scale(1.14,.78)}45%,62%{transform:scale(.88,1.17)}78%{transform:scale(1.08,.9)}}
+[data-mv=stars] .p1{animation:m-orbit 2.2s linear;transform-origin:100px 106px}[data-mv=stars] .rH{animation:m-sway 1.1s 2}
+@keyframes m-orbit{0%{transform:scale(.4);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:rotate(480deg) scale(.4);opacity:0}30%{transform:rotate(144deg)}70%{transform:rotate(336deg)}}
+[data-mv=munch] .p1{animation:m-eat 2s steps(1) both;transform-origin:100px 138px}[data-mv=munch] .rH{animation:m-chew .25s 8}[data-mv=munch] .aL,[data-mv=munch] .aR{animation:m-hold 2s both}
+@keyframes m-eat{0%{transform:none}28%{transform:scale(.76)}52%{transform:scale(.5)}76%,100%{transform:scale(0)}}@keyframes m-chew{50%{transform:translateY(4px) scale(1.02,.97)}}@keyframes m-hold{0%,100%{transform:none}10%,80%{transform:translateY(-12px)}}
+[data-mv=scrub] .p1{animation:m-scr .3s 7}[data-mv=scrub] .aR{animation:m-sca .3s 7}[data-mv=scrub] .p2{animation:m-foam 1.05s ease-out 2}
+@keyframes m-scr{0%,100%{transform:translateX(-9px)}50%{transform:translateX(9px)}}@keyframes m-sca{0%,100%{transform:translate(12px,-6px)}50%{transform:translate(28px,-6px)}}@keyframes m-foam{0%{transform:translateY(10px);opacity:0}40%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+[data-mv=pack] .R{animation:m-march .5s 4}[data-mv=pack] .aL{animation:m-aup .5s 4}[data-mv=pack] .p1{animation:m-bag .5s 4;transform-origin:169px 158px}@keyframes m-bag{25%{transform:rotate(12deg)}75%{transform:rotate(-12deg)}}
+@keyframes m-march{0%,50%,100%{transform:none}25%{transform:translateY(-11px) rotate(-5deg)}75%{transform:translateY(-11px) rotate(5deg)}}
+[data-mv=write] .p1,[data-mv=write] .aR{animation:m-pen .35s 6}[data-mv=write] .rH{animation:m-look 2.1s}
+@keyframes m-pen{0%,100%{transform:translateX(-12px)}50%{transform:translate(4px,-5px)}}@keyframes m-look{15%,80%{transform:translateY(7px) rotate(5deg)}}
+[data-mv=nod] .rH{animation:m-nod .43s 3}@keyframes m-nod{50%{transform:translateY(13px) scale(1.02,.94)}}
+[data-mv=no] .rH{animation:m-no .43s 3}@keyframes m-no{25%{transform:translateX(-12px) rotate(-5deg)}75%{transform:translateX(12px) rotate(5deg)}}
+[data-mv=doze] .rH{animation:m-doze 2.2s}[data-mv=doze] .p1,[data-mv=snore] .p1{animation:m-zed 1.1s ease-out 2}
+@keyframes m-doze{30%{transform:translateY(12px) rotate(9deg)}36%{transform:none}72%{transform:translateY(17px) rotate(-11deg)}78%{transform:translateY(-4px)}}@keyframes m-zed{0%{transform:translate(-14px,20px);opacity:0}40%{opacity:1}100%{transform:translate(10px,-26px);opacity:0}}
+[data-mv=snore] .R{animation:br 1.2s ease-in-out 2}[data-mv=snore] .p2{animation:m-zed 1.1s .4s ease-out 2 both}
+[data-mv=turn] .rH{animation:m-turn 2s ease-in-out}@keyframes m-turn{25%{transform:translateX(-10px) rotate(-12deg)}65%{transform:translateX(10px) rotate(12deg)}}
+[data-mv=dream] .p1{animation:m-dream 2.6s both;transform-origin:40px 78px}@keyframes m-dream{0%,100%{transform:scale(0)}20%,80%{transform:scale(1)}50%{transform:scale(1.07)}}
+.win:active,.btn:active{filter:brightness(.96)}.win:active{transform:scale(.95)}
 .breathe{animation:br 3.4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes br{50%{transform:scale(1.02,.975)}}
 .pot{width:min(35vw,146px);text-align:center;margin-bottom:-3px}
 .pot svg{width:100%}
 .bub{position:relative;z-index:1;width:max-content;max-width:100%;margin:0 auto 11px;background:#fff;color:#5b3040;border:3px solid var(--out);border-radius:24px;padding:5px 18px;font-size:17px;line-height:1.3;text-align:center}
 .bub::after{content:"";position:absolute;left:34%;bottom:-10px;width:15px;height:15px;background:#fff;border:solid var(--out);border-width:0 3px 3px 0;border-radius:0 0 5px 0;transform:rotate(45deg) skew(8deg,8deg)}
+.bub{text-wrap:balance}.pop2{animation:pop2 .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop2{from{transform:scale(.5);opacity:0}}
 .roof{height:42px;background:radial-gradient(circle at 50% 0,var(--roof2) 13px,transparent 14px) 0 13px/36px 20px,var(--roof);border:3px solid var(--out);border-radius:32px 32px 16px 16px;position:relative;z-index:1;width:min(100% - 18px,580px);margin-inline:auto}
 .house{background:repeating-linear-gradient(90deg,var(--wall2) 0 14px,transparent 14px 28px),var(--wall);border:solid var(--out);border-width:0 3px;width:min(100% - 44px,556px);margin-inline:auto;padding:14px 12px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .win{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:100px;padding:1px 5px 5px;border-radius:52px 52px 22px 22px;background:#ffeaa6;color:#5b3040;border:5px solid #fff;box-shadow:0 0 0 3px var(--out);text-align:center;line-height:1.3;transition:background .4s}
@@ -301,25 +351,30 @@ star(70,118,20,'#ffd84d')+star(130,118,20,'#ffd84d')+`<path d="M88 116h24" strok
 `<path d="M62 158c20 12 56 12 76 0l4 13c-24 13-60 13-84 0Z" fill="#ff9a76"/><path d="M118 166l16-3 8 34-17 3Z" fill="#f07f58"/>`,
 [60,78,100,122,140].map((x,j)=>`<circle cx="${x}" cy="${[80,70,66,70,80][j]}" r="10" fill="${['#ff8fa5','#ffe08a','#ffb9c8','#a8d8f0','#ff8fa5'][j]}"/><circle cx="${x}" cy="${[80,70,66,70,80][j]}" r="4" fill="#fff"/>`).join(''),
 `<path d="M66 78l-6-38 22 18 18-28 18 28 22-18-6 38c-20-8-48-8-68 0Z" fill="#ffd84d"/><g fill="#ff6f8f"><circle cx="100" cy="60" r="5"/><circle cx="76" cy="66" r="4"/><circle cx="124" cy="66" r="4"/></g>`][w]||''}
-function rabbit(m,w=0){
+// pose: up(팔 들기), front(두 손 앞으로). back과 fore는 동작에 쓰는 소품
+function rabbit(m,w=0,pose=m==='cheer'?'up':'',back='',fore=''){
  const I='#5b3040',st=`stroke="${I}" stroke-width="5" fill="none" stroke-linecap="round"`,O=`stroke="${I}" stroke-width="5" stroke-linejoin="round"`,Z=m==='sleep'||m==='yawn';
  const big=(rx,ry,y)=>`<g class="eye">${[68,132].map(x=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${I}"/><circle cx="${x+3.5}" cy="${y-4}" r="4" fill="#fff"/><circle cx="${x-3.5}" cy="${y+4.5}" r="2" fill="#fff"/>`).join('')}</g>`;
  const eyes={happy:big(9.5,11.5,118),
  yawn:`<path d="M57 116q11 9 22 0M121 116q11 9 22 0" ${st}/><path d="M50 124c-6 8-5 13 1 13s7-6-1-13Z" fill="#8fd6f5" stroke="${I}" stroke-width="3"/>`,
  worry:big(8.5,10,120)+`<path d="M54 102l18-6M146 102l-18-6" ${st}/>`,
+ wink:`<g fill="${I}"><ellipse cx="68" cy="118" rx="9.5" ry="11.5"/></g><circle cx="71.5" cy="114" r="4" fill="#fff"/><path d="M121 121q11-13 22 0" ${st}/>`,wow:big(11,13.5,116),
+ love:[68,132].map(x=>`<path transform="translate(${x} 117)" d="M0 12C-18 0-13-12-6-12c3.5 0 6 4 6 4s2.5-4 6-4c7 0 12 12-6 24Z" fill="#ff5f80" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>`).join(''),
+ dizzy:`<path d="M58 109l16 9-16 9M142 109l-16 9 16 9" ${st} stroke-linejoin="round"/>`,
  sleep:`<path d="M57 117q11 10 22 0M121 117q11 10 22 0" ${st}/>`,cheer:`<path d="M57 122q11-15 22 0M121 122q11-15 22 0" ${st}/>`}[m];
- const mouth={happy:`<path d="M91 131q4.5 7 9 0q4.5 7 9 0" ${st}/>`,yawn:`<ellipse cx="100" cy="139" rx="10" ry="12" fill="#e0607c" ${O}/><path d="M92 145q8-7 16 0a9 9 0 0 1-16 0Z" fill="#ffabbb"/>`,worry:`<path d="M91 137q4.5-6 9 0q4.5-6 9 0" ${st}/>`,sleep:`<path d="M94 132q6 5 12 0" ${st}/>`,cheer:`<path d="M87 130h26c0 24-26 24-26 0Z" fill="#e0607c" ${O}/><path d="M92 143q8-6 16 0a10 10 0 0 1-16 0Z" fill="#ffabbb"/>`}[m];
- const arms=m==='cheer'?`<g fill="#fff" ${O}><ellipse cx="34" cy="158" rx="12" ry="22" transform="rotate(-46 34 158)"/><ellipse cx="166" cy="158" rx="12" ry="22" transform="rotate(46 166 158)"/></g>`:'';
- const paws=m==='cheer'?'':`<g fill="#fff" ${O}><ellipse cx="62" cy="202" rx="15" ry="12"/><ellipse cx="138" cy="202" rx="15" ry="12"/></g>`;
- const x=wear(w);
- return `<svg viewBox="0 0 200 210" aria-hidden="true">${arms}
- <g fill="#fff" ${O}><path d="M74 84C42 54 44 6 65 6s33 38 28 76Z"/><path d="M126 84c${Z?'4-40 36-68 51-55s-7 46-37 64':'32-30 30-78 9-78s-33 38-28 76'}Z"/></g>
- <path d="M75 72C58 48 58 21 66 21s19 24 18 48Z" fill="#ffb3c6"/>${Z?'<path d="M136 76c4-24 25-43 33-37s-7 29-26 42Z" fill="#ffb3c6"/>':'<path d="M125 72c17-24 17-51 9-51s-19 24-18 48Z" fill="#ffb3c6"/>'}
- <path d="M54 206c-10-30 10-54 46-54s56 24 46 54Z" fill="#fff" ${O}/><path d="M77 203c-3-32 49-32 46 0Z" fill="#ffe3e8"/>
+ const CH=`<path d="M87 130h26c0 24-26 24-26 0Z" fill="#e0607c" ${O}/><path d="M92 143q8-6 16 0a10 10 0 0 1-16 0Z" fill="#ffabbb"/>`;
+ const mouth={wink:CH,love:CH,wow:`<ellipse cx="100" cy="139" rx="7" ry="9" fill="#e0607c" ${O}/>`,dizzy:`<path d="M88 137q4-6 8 0t8 0 8 0" ${st}/>`,happy:`<path d="M91 131q4.5 7 9 0q4.5 7 9 0" ${st}/>`,yawn:`<ellipse cx="100" cy="139" rx="10" ry="12" fill="#e0607c" ${O}/><path d="M92 145q8-7 16 0a9 9 0 0 1-16 0Z" fill="#ffabbb"/>`,worry:`<path d="M91 137q4.5-6 9 0q4.5-6 9 0" ${st}/>`,sleep:`<path d="M94 132q6 5 12 0" ${st}/>`,cheer:CH}[m];
+ const arm=(c,x,y,t)=>`<g class="${c}"><ellipse cx="${x}" cy="${y}" rx="${pose==='up'?12:13}" ry="${pose==='up'?22:19}" transform="rotate(${t} ${x} ${y})" fill="#fff" ${O}/></g>`;
+ const arms=pose==='up'?arm('aL',34,158,-46)+arm('aR',166,158,46):'',front=pose==='front'?arm('aL',70,178,28)+arm('aR',130,178,-28):'';
+ const paws=pose?'':`<g fill="#fff" ${O}><ellipse cx="62" cy="202" rx="15" ry="12"/><ellipse cx="138" cy="202" rx="15" ry="12"/></g>`,x=wear(w),D=`stroke="${I}" stroke-width="5" stroke-linejoin="round"`;
+ return `<svg class="R ${pose}" viewBox="0 0 200 210" aria-hidden="true">${back}${arms}
+ <path d="M54 206c-10-30 10-54 46-54s56 24 46 54Z" fill="#fff" ${O}/><path d="M77 203c-3-32 49-32 46 0Z" fill="#ffe3e8"/>${paws}
+ <g class="rH"><g class="rL"><path d="M74 84C42 54 44 6 65 6s33 38 28 76Z" fill="#fff" ${D}/><path d="M75 72C58 48 58 21 66 21s19 24 18 48Z" fill="#ffb3c6"/></g>
+ <g class="rR"><path d="M126 84c${Z?'4-40 36-68 51-55s-7 46-37 64':'32-30 30-78 9-78s-33 38-28 76'}Z" fill="#fff" ${D}/>${Z?'<path d="M136 76c4-24 25-43 33-37s-7 29-26 42Z" fill="#ffb3c6"/>':'<path d="M125 72c17-24 17-51 9-51s-19 24-18 48Z" fill="#ffb3c6"/>'}</g>
  <ellipse cx="100" cy="114" rx="71" ry="52" fill="#fff" ${O}/><path d="M34 128c10 24 36 35 66 35s56-11 66-35c-14 15-38 23-66 23s-52-8-66-23Z" fill="#f3e6f0"/>
  <g fill="#ff9fb4" opacity=".75"><ellipse cx="50" cy="134" rx="12" ry="7.5"/><ellipse cx="150" cy="134" rx="12" ry="7.5"/></g>
- ${eyes}<path d="M95 122q5-3 10 0q-1 5-5 6q-4-1-5-6Z" fill="#ff7f9d" stroke="#ff7f9d" stroke-width="2" stroke-linejoin="round"/>${mouth}${paws}${x?`<g class="ol">${x}</g>${x}`:''}
- ${m==='sleep'?`<path d="M36 176c32-16 96-16 128 0 6 18 6 26 0 34H36c-6-8-6-16 0-34Z" fill="#ff9fb4" ${O}/><path d="M36 176c32-16 96-16 128 0l2 12c-36-14-96-14-132 0Z" fill="#fff" ${O}/><g fill="#ffd3dc"><circle cx="66" cy="200" r="5"/><circle cx="100" cy="197" r="5"/><circle cx="134" cy="200" r="5"/></g>`:''}</svg>`}
+ ${eyes}<path d="M95 122q5-3 10 0q-1 5-5 6q-4-1-5-6Z" fill="#ff7f9d" stroke="#ff7f9d" stroke-width="2" stroke-linejoin="round"/>${mouth}${x?`<g class="ol">${x}</g>${x}`:''}</g>
+ ${m==='sleep'?`<path d="M36 176c32-16 96-16 128 0 6 18 6 26 0 34H36c-6-8-6-16 0-34Z" fill="#ff9fb4" ${O}/><path d="M36 176c32-16 96-16 128 0l2 12c-36-14-96-14-132 0Z" fill="#fff" ${O}/><g fill="#ffd3dc"><circle cx="66" cy="200" r="5"/><circle cx="100" cy="197" r="5"/><circle cx="134" cy="200" r="5"/></g>`:''}${fore}${front}</svg>`}
 function pot(open){const O='stroke="#5b3040" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';return `<svg viewBox="${open?'0 50 150 80':'0 0 150 130'}" aria-hidden="true">
  ${open?'':`<path d="M20 56C22 32 46 22 75 22s53 10 55 34Z" fill="#ffd9a0" ${O}/><path d="M36 46c5-8 16-13 28-14" stroke="#fff3da" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M75 24c-16-9-15-20-7-20 4 0 7 4 7 4s3-4 7-4c8 0 9 11-7 20Z" fill="#ff8fa8" ${O}/>`}
  <path d="M18 66h114v44c0 10-7 18-18 18H36c-11 0-18-8-18-18Z" fill="#f7c88a" ${O}/><path d="M22 112c4 8 10 11 18 11h70c8 0 14-3 18-11v4c-3 7-8 10-16 10H38c-8 0-13-3-16-10Z" fill="#e6a963"/><rect x="9" y="54" width="132" height="18" rx="9" fill="#e6a963" ${O}/>
@@ -358,6 +413,53 @@ function fix(o){
  if(o.rw)s.rw={n:num(o.rw.n,1,365,7),t:String(o.rw.t||'').slice(0,40),from:num(o.rw.from,0,1e5,0)};
  return s}
 let S;try{S=fix(JSON.parse(localStorage.getItem(KEY)))}catch{S=DEF()}
+/* ── 이름 부르기와 아빠의 응원 ── */
+const ME='옌니',call=()=>ME+'야',hey=t=>`${call()}, ${t}`;
+const LOVE=['아빠가 많이 사랑한다~','넌 건강하고 행복할거야~','넌 성공할거야~','니가 원하는 것을 얻을 거야~','넌 아빠의 자랑이야~','오늘도 정말 수고했어~','넌 뭐든 할 수 있어~','아빠는 늘 네 편이야~','내일은 더 빛날 거야~','네가 있어서 참 행복해~'];
+/* ── 토끼 동작: [표정, 팔, 길이(ms), 할 말, 뒤 소품, 앞 소품] ── */
+const OL='stroke="#5b3040" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"',HT='M15 26C0 17 3 5 10 5c3 0 5 3 5 3s2-3 5-3c7 0 10 12-5 21Z';
+const note8=(c,x,y,f)=>`<g class="${c}"><g transform="translate(${x} ${y})"><path d="M0 0v-24l18-5v22" fill="none" ${OL}/><g fill="${f}" ${OL}><ellipse cx="-5" cy="1" rx="6" ry="5"/><ellipse cx="13" cy="-6" rx="6" ry="5"/></g></g></g>`;
+const zed=(c,x,y,k)=>`<g class="${c}"><path transform="translate(${x} ${y}) scale(${k})" d="M0 0h16L0 18h16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const MV={
+jump:['cheer','up',1100,'폴짝폴짝! 달까지 닿겠다!'],
+spin:['wow','up',1300,'빙글빙글~ 어지러워!'],
+dance:['cheer','up',2000,'같이 춤추자! 둠칫둠칫','',note8('p1',10,80,'#ff8fa8')+note8('p2',174,74,'#ffd84d')],
+wave:['wink','up',1600,'안녕 안녕~ 보고 싶었어!'],
+flip:['wow','up',1200,'짠! 공중제비 봤어?'],
+ears:['happy','',1500,'귀 만지면 간지러워!'],
+heart:['love','front',1900,'내 마음 받아 줘~','',`<g class="p1"><path transform="translate(64 132) scale(2.4)" d="${HT}" fill="#ff7f9d" stroke="#5b3040" stroke-width="2.1" stroke-linejoin="round"/></g>`],
+peek:['wow','',2000,'까꿍! 놀랐지?'],
+pound:['cheer','front',2100,'쿵덕쿵덕, 떡 반죽 중이야','',`<path d="M146 192h50l-6 20h-38Z" fill="#e6a963" ${OL}/><g class="p2"><ellipse cx="171" cy="190" rx="21" ry="9" fill="#fff" ${OL}/></g><g class="p1"><path d="M126 182h50" fill="none" stroke="#5b3040" stroke-width="13" stroke-linecap="round"/><path d="M126 182h50" fill="none" stroke="#e6a963" stroke-width="5" stroke-linecap="round"/><rect x="160" y="164" width="22" height="30" rx="7" fill="#f7c88a" ${OL}/></g>`],
+clap:['cheer','front',1500,'짝짝짝! 정말 멋져!','',`<g class="p1"><path d="M100 150v-13M82 155l-9-10M118 155l9-10" fill="none" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/></g>`],
+shy:['happy','front',2000,'헤헤, 부끄러워~'],
+stretch:['cheer','up',1700,'쭈우욱~ 기지개 켜자!'],
+stars:['wow','up',2200,'별 세 개 다 너 줄게!','',`<g class="p1"><g class="ol">${star(100,2,14)+star(4,150,14)+star(196,150,14)}</g>${star(100,2,14)+star(4,150,14,'#ffc6d6')+star(196,150,14,'#bfe6f0')}</g>`],
+munch:['happy','front',2000,'냠냠, 떡은 역시 분홍 떡!','',`<g class="p1"><circle cx="100" cy="150" r="17" fill="#ffb3c6" ${OL}/><path d="M91 143q4-4 8-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`],
+scrub:['cheer','front',2100,'','',`<g class="p1"><path d="M100 140l58 34" fill="none" stroke="#5b3040" stroke-width="15" stroke-linecap="round"/><path d="M100 140l58 34" fill="none" stroke="#7fb8e6" stroke-width="6" stroke-linecap="round"/><rect x="84" y="126" width="30" height="13" rx="5" transform="rotate(30 99 132)" fill="#fff" ${OL}/></g><g class="p2" fill="#e8f7ff" stroke="#5b3040" stroke-width="3"><circle cx="70" cy="146" r="9"/><circle cx="56" cy="130" r="6"/><circle cx="128" cy="150" r="7"/><circle cx="142" cy="132" r="5"/></g>`],
+pack:['wink','up',2000,'','',`<g class="p1"><path d="M156 172c0-20 26-20 26 0" fill="none" ${OL}/><rect x="142" y="168" width="54" height="42" rx="15" fill="#ffb3c6" ${OL}/><path d="M150 192h38v10c0 5-3 8-8 8h-22c-5 0-8-3-8-8Z" fill="#fff" ${OL}/><g fill="#5b3040"><circle cx="161" cy="181" r="3"/><circle cx="177" cy="181" r="3"/></g></g>`],
+write:['happy','front',2100,'','',`<rect x="70" y="168" width="58" height="42" rx="8" fill="#bfeadd" ${OL}/><path d="M82 182h32M82 194h20" stroke="#5fae98" stroke-width="5" stroke-linecap="round"/><g class="p1"><path d="M112 192l30-38" fill="none" stroke="#5b3040" stroke-width="15" stroke-linecap="round"/><path d="M114 189l28-35" fill="none" stroke="#ffd84d" stroke-width="6" stroke-linecap="round"/></g>`],
+nod:['happy','',1300,'응응, 잘하고 있어'],
+no:['happy','',1300,'아직 아직~'],
+doze:['yawn','',2200,'꾸벅… 꾸벅… 졸려…','',zed('p1',10,56,1.1)],
+snore:['sleep','',2400,'쿨… 쿨…','',zed('p1',14,66,1)+zed('p2',-8,36,1.4)],
+turn:['sleep','',2000,'으음… 5분만 더…'],
+dream:['sleep','',2600,'냠… 꿈에서 떡 먹는 중…','',`<g class="p1"><g transform="translate(188 12) scale(-1 1)"><g fill="#fff" ${OL}><circle cx="150" cy="62" r="5"/><circle cx="162" cy="44" r="8"/><path d="M150 12c-4-22 26-30 34-16 18-8 30 12 16 24 2 16-20 20-28 10-14 6-26-6-22-18Z"/></g><path transform="translate(161 -9) scale(.95)" d="${HT}" fill="#ff8fa8"/></g></g>`]};
+const PLAY=['jump','spin','dance','wave','flip','ears','heart','peek','pound','clap','shy','stretch','stars','munch'],CALM=['doze','nod','no'],NIGHT=['snore','turn','dream'],THEME={brush:'scrub',desk:'pack',note:'write'};
+// 카드처럼 섞어 하나씩 꺼낸다. 다 나올 때까지 같은 동작이 다시 나오지 않고, 이어서 두 번 나오지도 않는다
+const DK={},seen={};
+function deal(id,L){let d=DK[id]||(DK[id]={q:[]});if(!d.q.length){d.q=[...L].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);if(d.q[0]===d.last)d.q.push(d.q.shift())}return d.last=d.q.shift()}
+const mood4=()=>{const p=phase();return p==='slept'?deal('n',NIGHT):p==='late'?deal('c',CALM):deal('p',PLAY)};
+let MD='happy',at;
+function act(k,b=$('rab'),rest=MD){const v=MV[k];if(!v||!b)return;clearTimeout(at);b.classList.remove('breathe');delete b.dataset.mv;b.innerHTML=rabbit(v[0],S.wear,v[1],v[4],v[5]);void b.offsetWidth;b.dataset.mv=k;
+ at=setTimeout(()=>{if(!b.isConnected)return;delete b.dataset.mv;b.innerHTML=rabbit(rest,S.wear);if(rest==='sleep')b.classList.add('breathe')},v[2])}
+// 창문 그림, 달, 찜통, 아래 단추도 누를 때마다 다르게 움직인다
+const FX=[[{},{transform:'scale(1.3,.75)'},{transform:'scale(.8,1.3)'},{}],[{transform:'rotate(0)'},{transform:'rotate(360deg)'}],[{},{transform:'rotate(-22deg)'},{transform:'rotate(22deg)'},{transform:'rotate(-14deg)'},{}],[{},{transform:'translateY(-14px)'},{},{transform:'translateY(-7px)'},{}],[{transform:'scaleX(1)'},{transform:'scaleX(-1)'},{transform:'scaleX(1)'}],[{},{transform:'scale(1.45)'},{transform:'scale(.9)'},{}]];
+const bop=(el,id)=>{if(el&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate(FX[deal('fx'+id,[0,1,2,3,4,5])],{duration:700,easing:'ease-in-out'})};
+let li=Math.floor(Math.random()*4),praise=null,pt;
+const love=()=>`${call()} 잘했어~ ${LOVE[li++%LOVE.length]}`;
+// 토끼 말풍선으로 7초 동안 말한다. 말풍선이 화면 밖이면 아래쪽 알림으로도 보여 준다
+function speak(t,k=mood4()){praise={t,u:Date.now()+7000};clearTimeout(pt);const end=()=>{if($('rab')?.dataset.mv){pt=setTimeout(end,600);return}praise=null;if(tab==='today')today()};pt=setTimeout(end,7000);draw();
+ const b=$('bub');if(!b)return;b.classList.add('pop2');act(k);if(b.getBoundingClientRect().top<0)toast(t)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('이 브라우저에서는 저장이 안 돼요')}};
 
 /* ── 시각: 밤 하나는 낮 12시부터 다음 날 낮 12시까지 ── */
@@ -399,19 +501,19 @@ let lock;const awake=async on=>{try{if(on)lock=await navigator.wakeLock.request(
 let tt;function toast(s){$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)}
 
 /* ── 오늘 ── */
-const LINES=['오늘 밤엔 무슨 떡을 찔까?','귀 만지면 간지러워!','떡은 제시간에 불을 꺼야 부풀어','달이 꽉 차면 특별한 떡이 나와','나는 하루에 열 시간 자','낮잠은 짧게! 밤잠이 진짜야','쿵덕쿵덕, 반죽 연습 중','아침에 찜통 여는 소리가 제일 좋아'];
 let line='';
 function today(){
  const k=cur(),m=rel(),p=phase(),n=S.nights[k]||{done:{}},W=wakeOf(k),pend=pending(),B=S.bed,late=p==='late',tooLate=late&&m>B+GRACE+1;
  document.body.dataset.p=p==='before'||p==='morning'?'day':'night';
  let a='',big='',sub='',mood='happy',say=line;
  const st=steps(),next=st.find(s=>B-s.off>m&&!n.done[s.id]),due=st.filter(s=>B-s.off<=m&&!n.done[s.id]&&s.id!=='bed');
- if(p==='before'){a='소등까지';big=span(Math.ceil(B-m));sub=`첫 순서는 ${clock(B-st[0].off)}, ${st[0].n}`;say=say||(pend.length?'찜통에서 달그락 소리가 나!':'오늘 밤 떡 재료를 고르는 중')}
- if(p==='routine'){a='소등까지';big=span(Math.ceil(B-m));sub=due.length?`지금 할 일은 ${due[due.length-1].n}`:next?`다음은 ${clock(B-next.off)}, ${next.n}`:'모두 마쳤어요. 이제 눕기만 하면 돼요';mood='yawn';say=due.length?'하암… 이것만 하고 자자':'하암… 떡 찔 준비 다 됐어'}
- if(late){a=tooLate?'소등 시각이 지났어요':'지금이 소등 시간이에요';big=tooLate?span(m-B)+' 지남':'지금 자면 성공';sub=`지금 자면 아침까지 ${span(W-m)}`;mood='worry';say=tooLate?'나 졸려… 우리 그만 자자':'빨리! 찜통에 불 붙인다!'}
- if(p==='slept'){a=`${clock(n.bed)} 소등`;big='잘 자요';sub=`${clock(W)}에 만나요`;mood='sleep';say=ok(n)?'쿨쿨… 떡 찌는 중…':'쿨쿨… 달은 그대로 있어'}
- if(p==='morning'){a='좋은 아침이에요';big=n.bed!=null?`${span((n.up??Math.max(m,n.bed))-n.bed)} 잤어요`:'잘 잤어요?';sub=n.bed!=null?`${clock(n.bed)} 소등${n.up!=null?`, ${clock(n.up)} 기상`:''}`:n.up!=null?`${clock(n.up)} 기상`:'어젯밤 소등 기록은 없어요';mood=pend.length||n.up!=null?'cheer':'happy';say=pend.length?'다 쪄졌어! 얼른 열어 봐':'오늘도 신나게 놀다 와!'}
+ if(p==='before'){a='소등까지';big=span(Math.ceil(B-m));sub=`첫 순서는 ${clock(B-st[0].off)}, ${st[0].n}`;say=say||hey(pend.length?'찜통에서 달그락 소리가 나!':'오늘은 무슨 떡을 찔까?')}
+ if(p==='routine'){a='소등까지';big=span(Math.ceil(B-m));sub=due.length?`지금 할 일은 ${due[due.length-1].n}`:next?`다음은 ${clock(B-next.off)}, ${next.n}`:'모두 마쳤어요. 이제 눕기만 하면 돼요';mood='yawn';say=hey(due.length?'이것만 하고 자자… 하암':'떡 찔 준비 다 됐어… 하암')}
+ if(late){a=tooLate?'소등 시각이 지났어요':'지금이 소등 시간이에요';big=tooLate?span(m-B)+' 지남':'지금 자면 성공';sub=`지금 자면 아침까지 ${span(W-m)}`;mood='worry';say=hey(tooLate?'나 졸려… 우리 그만 자자':'빨리! 찜통에 불 붙인다!')}
+ if(p==='slept'){a=`${clock(n.bed)} 소등`;big='잘 자요';sub=`${clock(W)}에 만나요`;mood='sleep';say=hey(ok(n)?'잘 자~ 떡 쪄 둘게…':'잘 자~ 달은 그대로 있어…')}
+ if(p==='morning'){a=hey('좋은 아침!');big=n.bed!=null?`${span((n.up??Math.max(m,n.bed))-n.bed)} 잤어요`:'잘 잤어요?';sub=n.bed!=null?`${clock(n.bed)} 소등${n.up!=null?`, ${clock(n.up)} 기상`:''}`:n.up!=null?`${clock(n.up)} 기상`:'어젯밤 소등 기록은 없어요';mood=pend.length||n.up!=null?'cheer':'happy';say=hey(pend.length?'다 쪄졌어! 얼른 열어 봐':'오늘도 신나게 놀다 와!')}
  const hr=now().getHours(),early=hr>=4&&hr<12&&(p==='before'||p==='slept'),wk=S.nights[wakeKey()]||{};
+ if(praise&&Date.now()<praise.u){say=praise.t;if(p!=='slept')mood='cheer'}MD=mood;
  const mn=moonN(),need=Object.keys(alarms()).length&&alarms().filter(x=>S.set[x.id]!==x.sig).length;
  const canSleep=(p==='routine'&&m>=B-60)||late;
  const potHtml=pend.length?`<button class="pot" id="openPot" aria-label="찜통 열기"><div class="breathe">${pot()}</div></button>`
@@ -422,7 +524,7 @@ function today(){
   <div class="cloud" style="left:-26px;top:calc(186px + env(safe-area-inset-top,0px))">${cloud}</div><div class="cloud" style="right:-30px;top:calc(164px + env(safe-area-inset-top,0px));animation-delay:-4s">${cloud}</div>
   <div class="col"><div class="say"><p>${a}</p><h1 class="big">${big}</h1><p>${esc(sub)}</p></div>
   <div class="moon">${moonSvg(mn)}${mn>=7?'보름달이 떴어요':`보름달까지 ${7-mn}밤`}</div>
-  <p class="bub" id="bub">${esc(say)}</p>
+  <p class="bub" id="bub" ${say.length>23?'style="font-size:14.5px;padding:7px 10px"':''}>${esc(say)}</p>
   <div class="stage"><button class="rab ${mood==='sleep'?'breathe':''}" id="rab" aria-label="달토끼 쓰다듬기">${rabbit(mood,S.wear)}</button>${potHtml}</div></div>
   <div class="roof"></div></div>
   <div style="background:var(--hill)"><div class="house">${pend.length&&p==='before'?'<button class="btn float" id="openPot2">찜통 열기</button>':''}${canSleep?'<button class="btn float" id="sleep">이제 잘게요</button>':''}${p==='slept'?'<button class="btn float" id="dimgo">어둡게 하고 눕기</button>':''}${p==='morning'?`<div style="grid-column:1/-1">${n.note?`<div class="notecard"><b>오늘 중요한 일 (어젯밤에 적음)</b>${esc(n.note)}</div>`:''}
@@ -437,23 +539,23 @@ function today(){
   </div></div>`;
 }
 $('t-today').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const k=cur(),n=N(k),p=phase();
- if(b.id==='rab'){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');[18,46,72].forEach((x,i)=>{const h=document.createElement('span');h.className='hearts';h.style.cssText=`left:${x}%;top:${[26,4,30][i]}%;animation-delay:${i*.12}s`;h.innerHTML=heart(['#ff8fa8','#ffc2cf','#ffd84d'][i]);b.append(h);setTimeout(()=>h.remove(),1200)});if(p==='slept'||p==='late')return;line=LINES[Math.floor(Math.random()*LINES.length)];$('bub').textContent=line;return}
+ const b=e.target.closest('button');if(!b){const g=e.target.closest('.moon,.pot');return bop(g?.querySelector('svg:last-of-type')||null,g?.className)}const k=cur(),n=N(k),p=phase();
+ if(b.id==='rab'){const mv=mood4();act(mv);[18,46,72].forEach((x,i)=>{const h=document.createElement('span');h.className='hearts';h.style.cssText=`left:${x}%;top:${[26,4,30][i]}%;animation-delay:${i*.12}s`;h.innerHTML=heart(['#ff8fa8','#ffc2cf','#ffd84d'][i]);b.append(h);setTimeout(()=>h.remove(),1200)});praise=null;line=hey(p==='late'?deal('l',['이제 진짜 자자~','얼른 누워~ 내일 또 놀자','나 졸려… 같이 자자']):MV[mv][3]);$('bub').textContent=line;return}
  if(b.id==='openPot'||b.id==='openPot2')return gift();
- if(b.id==='up'){const d=now(),w=N(wakeKey());w.up=1440+d.getHours()*60+d.getMinutes();save();if(S.snd)play(CHIME);draw();return toast(`${clock(w.up)} 기상으로 기록했어요`)}
+ if(b.id==='up'){const d=now(),w=N(wakeKey());w.up=1440+d.getHours()*60+d.getMinutes();save();if(S.snd)play(CHIME);draw();return speak(hey(`잘 잤어? ${clock(w.up)}에 일어났네~`),'stretch')}
  if(b.id==='upx'){const w=N(wakeKey());delete w.up;delete w.feel;save();return draw()}
- if(b.dataset.feel){n.feel=+b.dataset.feel;save();return draw()}
+ if(b.dataset.feel){n.feel=+b.dataset.feel;save();return speak(hey(['오늘도 멋진 하루 보내~','오늘도 힘내~ 아빠가 응원해~','오늘 밤엔 더 푹 자자~'][n.feel-1]),['flip','clap','doze'][n.feel-1])}
  if(b.id==='sleep')return sleep();
  if(b.id==='dimgo')return zzz('breath');
  if(b.id==='undo'){delete n.bed;delete n.tap;delete n.goal;save();return draw()}
  if(b.id==='goAlarm')return go('alarm');
  const s=S.steps.find(x=>x.id===b.dataset.step);if(!s)return;
- if(s.id==='bed'){if(n.bed!=null)return;return p==='late'||(p==='routine'&&rel()>=S.bed-60)?sleep():toast(`${clock(S.bed-60)}부터 누를 수 있어요`)}
- if(p==='morning'||p==='slept')return;
- if(n.done[s.id]&&!(s.k==='note'&&n.note)){delete n.done[s.id];save();return draw()}
+ if(s.id==='bed'){if(n.bed!=null)return;return p==='late'||(p==='routine'&&rel()>=S.bed-60)?sleep():speak(hey(`불 끄기는 ${clock(S.bed-60)}부터야~`),deal('no',['no','doze']))}
+ if(p==='slept')return speak(hey('이제 눈 감자~ 아빠가 많이 사랑한다~'));if(p==='morning')return;
+ if(n.done[s.id]&&!(s.k==='note'&&n.note)){delete n.done[s.id];save();return speak(hey('괜찮아~ 다시 하면 돼~'),deal('ca',['nod','ears','wave','shy']))}
  if(s.k==='note'){$('noteIn').value=n.note||'';$('note').dataset.s=s.id;return $('note').showModal()}
  done(s.id)});
-function done(id){N(cur()).done[id]=1;save();if(S.snd)play([1047,1319],.15,.12);draw();$('rab')?.classList.add('hop')}
+function done(id){N(cur()).done[id]=1;save();if(S.snd)play([1047,1319],.15,.12);const s=S.steps.find(x=>x.id===id),t=THEME[s?.k];speak(love(),t&&!seen[t]?(seen[t]=t):mood4());bop(document.querySelector(`[data-step="${id}"] svg`),'w')}
 
 /* ── 소등: 성공 연출, 숨 고르기, 어두운 화면 ── */
 let zt=[];
@@ -464,15 +566,16 @@ function zzz(stage){
  if(stage==='win'){
   if(w){const wn=WEAR.find(x=>x[0]===t);
    z.innerHTML=`${[6,20,34,48,62,76,90].map((x,i)=>`<svg class="conf" viewBox="0 0 30 30" style="left:${x}%;animation-delay:${i*.31%1.4}s" aria-hidden="true">${star(15,15,12,['#ffe27a','#ffb3c2','#bfe6f0'][i%3])}</svg>`).join('')}
-   <div class="moonbig">${moonSvg(mn)}</div><h2 class="big stamp">소등 성공!</h2>
+   <div class="moonbig">${moonSvg(mn)}</div><h2 class="big stamp">소등 성공!</h2><p class="hand" style="font-size:20px;margin-bottom:10px;text-wrap:balance;word-break:keep-all">${esc(love())}</p>
    <p>${clock(n.bed)}, 지금까지 ${t}밤을 지켰어요${streak()>1?`<br>${streak()}밤 연속이에요`:''}</p>
    <p style="margin-top:8px">${mn>=7?'보름달이 꽉 찼어요. 아침에 특별한 떡이 나와요':`달이 한 칸 차올랐어요. 보름달까지 ${7-mn}밤`}${wn?`<br>토끼 옷장에 '${wn[1]}' 도착`:''}</p>
    <div class="art">${rabbit('cheer',S.wear)}</div><button class="btn" data-z="breath">토끼랑 눕기</button>${un}`;
+   const ar=z.querySelector('.art');act(deal('p',PLAY),ar,'cheer');ar.onclick=()=>act(deal('p',PLAY),ar,'cheer');
    if(S.snd)play(CHIME,.12)}
-  else{z.innerHTML=`<div class="art">${rabbit('sleep',S.wear)}</div><h2 class="big">지금 자는 것도 잘한 일</h2><p>달은 줄지 않았어요. 내일 밤에 이어서 채워요.</p><button class="btn" data-z="breath" style="margin-top:18px">토끼랑 눕기</button>${un}`}
+  else{z.innerHTML=`<div class="art">${rabbit('sleep',S.wear)}</div><h2 class="big">지금 자는 것도 잘한 일</h2><p class="hand" style="font-size:20px;margin-bottom:10px;text-wrap:balance;word-break:keep-all">${esc(hey('아빠가 많이 사랑한다~'))}</p><p>달은 줄지 않았어요. 내일 밤에 이어서 채워요.</p><button class="btn" data-z="breath" style="margin-top:18px">토끼랑 눕기</button>${un}`}
   zt.push(setTimeout(()=>zzz('breath'),12000))}
  else{z.classList.add('dim');z.innerHTML=`<p id="br" class="jua" style="font-size:26px">숨을 들이쉬고</p><div id="lung"></div><p id="brs">동그라미를 따라 천천히 쉬어요</p>${out}`;
-  const loop=i=>{if(i>=12){z.classList.add('dark');$('br').textContent='잘 자요';$('brs').textContent='옆 버튼으로 화면을 끄고, 폰은 책상 위 충전기에 두세요';awake(false);if(S.snd)play(LULL,.05,.5);return}
+  const loop=i=>{if(i>=12){z.classList.add('dark');$('br').textContent=hey('잘 자~');$('brs').textContent='옆 버튼으로 화면을 끄고, 폰은 책상 위 충전기에 두세요';awake(false);if(S.snd)play(LULL,.05,.5);return}
    $('br').textContent='숨을 들이쉬고';zt.push(setTimeout(()=>$('br').textContent='길게 내쉬어요',4000),setTimeout(()=>loop(i+1),10000))};loop(0)}
 }
 $('zzz').addEventListener('click',e=>{const a=e.target.closest('[data-z]')?.dataset.z;if(!a)return;if(a==='breath')return zzz('breath');
@@ -480,13 +583,13 @@ $('zzz').addEventListener('click',e=>{const a=e.target.closest('[data-z]')?.data
 
 /* ── 아침 찜통 ── */
 function gift(){const k=pending()[0];if(!k)return;const g=$('gift');g.hidden=false;
- g.innerHTML=`<p>찜통에서 김이 모락모락</p><h2 class="big">톡 두드려 열어요</h2><button data-g="open" class="pop breathe" aria-label="뚜껑 열기">${pot()}</button><button class="link" data-g="x">나중에 열기</button>`}
+ g.innerHTML=`<p>${esc(hey('찜통에서 김이 모락모락 나!'))}</p><h2 class="big">톡 두드려 열어요</h2><button data-g="open" class="pop breathe" aria-label="뚜껑 열기">${pot()}</button><button class="link" data-g="x">나중에 열기</button>`}
 $('gift').addEventListener('click',e=>{const a=e.target.closest('[data-g]')?.dataset.g;if(!a)return;const g=$('gift');
  if(a==='x'){g.hidden=true;return draw()}if(a==='next')return gift();if(a==='book'){g.hidden=true;return go('book')}
  const k=pending()[0];if(!k)return;const had=owned(),i=pick();S.nights[k].mo=i;S.opened++;save();if(S.snd)play(CHIME,.25,.14);
  const more=pending().length;
  g.innerHTML=`${[10,28,46,64,82].map((x,j)=>`<svg class="conf" viewBox="0 0 30 30" style="left:${x}%;animation-delay:${j*.25}s" aria-hidden="true">${star(15,15,12,j%2?'#ff8fa5':'#ffd84d')}</svg>`).join('')}
- <p>${had[i]?'또 만났어요':i>=NORMAL?'보름달 특별 떡':'새 친구가 나왔어요'}</p><h2 class="big">${MO[i][0]}</h2><div class="pop">${mochi(i)}</div><p>${MO[i][5]}</p>
+ <p>${had[i]?'또 만났어요':i>=NORMAL?'보름달 특별 떡':`${ME}에게 새 친구가 왔어요`}</p><h2 class="big">${MO[i][0]}</h2><div class="pop">${mochi(i)}</div><p>${MO[i][5]}</p>
  <p style="margin:8px 0 16px">도감 ${Object.keys(owned()).length}/${MO.length}</p>
  <button class="btn" data-g="${more?'next':'x'}">${more?`${more}개 더 열기`:'좋아요'}</button><button class="link" data-g="book">도감 보기</button>`;today()});
 
@@ -495,7 +598,7 @@ const hd=(t,g)=>`<div class="hd"><h1>${t}</h1>${g}</div>`;
 function book(){const p=phase();if(p==='slept'||p==='late'){$('t-book').innerHTML=`${hd('떡 도감',mochi(0))}<p class="lead">떡 친구들도 자고 있어요. ${clock(wakeOf(cur())-90)}부터 다시 열려요.</p><div style="width:220px;margin:30px auto">${rabbit('sleep',S.wear)}</div>`;return}
  const o=owned(),t=total(),cell=i=>o[i]?`<div class="mo">${mochi(i)}${MO[i][0]}${o[i]>1?` ×${o[i]}`:''}<br><i>${MO[i][5]}</i></div>`:`<div class="mo">${mochi(i,true)}<i>아직</i></div>`;
  const nx=WEAR.find(x=>x[0]>t);
- $('t-book').innerHTML=`${hd('떡 도감',mochi(0))}<p class="lead">${MO.length}가지 가운데 ${Object.keys(o).length}가지를 만났어요.</p><div class="grid">${[...Array(NORMAL).keys()].map(cell).join('')}</div>
+ $('t-book').innerHTML=`${hd('떡 도감',mochi(0))}<p class="lead">${ME}가 ${MO.length}가지 가운데 ${Object.keys(o).length}가지를 만났어요.</p><div class="grid">${[...Array(NORMAL).keys()].map(cell).join('')}</div>
  <h2>보름달 특별 떡</h2><p class="lead">성공한 밤이 일곱 번 쌓일 때마다 하나씩 나와요.</p><div class="grid">${[30,31,32,33,34,35].map(cell).join('')}</div>
  <h2>토끼 옷장</h2><p class="lead">${nx?`${nx[0]-t}밤 더 성공하면 '${nx[1]}'이 와요.`:'옷장을 다 채웠어요.'}</p>
  <div class="grid"><button class="mo" data-w="0" aria-pressed="${S.wear===0}">${rabbit('happy',0)}그냥 토끼${S.wear===0?'<br><i>입는 중</i>':''}</button>${WEAR.map((x,i)=>t>=x[0]?`<button class="mo" data-w="${i+1}" aria-pressed="${S.wear===i+1}">${rabbit('happy',i+1)}${x[1]}${S.wear===i+1?'<br><i>입는 중</i>':''}</button>`:`<div class="mo"><div style="filter:brightness(0);opacity:.2">${rabbit('happy',i+1)}</div><i>${x[0]}밤 성공</i></div>`).join('')}</div>`}
@@ -514,13 +617,13 @@ function alarm(){const a=alarms(),c=a.filter(x=>S.set[x.id]===x.sig).length;
  <h2>앱을 켜 두었을 때</h2><p class="lead">이 화면이 켜져 있으면 앱도 같은 시각에 소리를 내요. 화면이 꺼지면 앱 소리는 나지 않아요.</p><button class="btn sub" id="try">소리 들어 보기</button>
  <h2>소등 뒤 폰 잠그기 (보호자)</h2><p class="lead">가족 공유에 자녀 계정이 있으면 보호자 아이폰에서 할 수 있어요.</p><ol><li>설정, 가족, 자녀 이름, 스크린 타임을 차례로 눌러요.</li><li>스크린 타임 시간 지정(예전 이름은 다운타임)을 켜고 ${clock(S.bed+GRACE)}부터 ${clock(S.wd)}까지로 정해요.</li><li>첫날에는 몇 분 뒤로 알람을 하나 맞춰, 잠긴 동안에도 울리는지 확인해요. 울리지 않으면 항상 허용에 시계 앱을 넣어요.</li></ol>`}
 $('t-alarm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='try')return play(WAKE,.35);
- const x=alarms().find(v=>v.id===b.dataset.a);if(!x)return;if(S.set[x.id]===x.sig)delete S.set[x.id];else S.set[x.id]=x.sig;save();alarm();if(alarms().every(v=>S.set[v.id]===v.sig))toast('알람을 모두 맞췄어요')});
+ const x=alarms().find(v=>v.id===b.dataset.a);if(!x)return;if(S.set[x.id]===x.sig)delete S.set[x.id];else S.set[x.id]=x.sig;save();alarm();if(alarms().every(v=>S.set[v.id]===v.sig))toast(`${call()} 잘했어~ 알람을 모두 맞췄어요`)});
 
 /* ── 기록 ── */
 let mon=0;
 function log(){const c=cur(),b=kd(c);b.setDate(1);b.setMonth(b.getMonth()+mon);const y=b.getFullYear(),mo=b.getMonth(),days=new Date(y,mo+1,0).getDate(),ks2=[...Array(days)].map((_,i)=>ks(new Date(y,mo,i+1)));
  const ns=ks2.map(k=>S.nights[k]).filter(n=>n&&n.bed!=null),ups=ks2.map(k=>S.nights[k]?.up).filter(v=>v!=null),sl=ns.filter(n=>n.up!=null).map(n=>n.up-n.bed),avg=a=>a.reduce((x,v)=>x+v,0)/a.length,T=total(),r=Math.max(0,T-S.rw.from);
- $('t-log').innerHTML=`${hd('소등 달력',moonSvg(7))}<p class="lead">${streak()?`지금 ${streak()}밤 연속으로 지키는 중이에요.`:'오늘 밤부터 다시 이어 가요.'}</p>
+ $('t-log').innerHTML=`${hd('소등 달력',moonSvg(7))}<p class="lead">${streak()?esc(hey(`${streak()}밤 연속으로 지키는 중이야. 멋지다!`)):esc(hey('오늘 밤부터 다시 이어 가자~'))}</p>
  <div class="monthbar"><button data-m="-1" aria-label="이전 달">‹</button><span class="jua" style="font-size:21px">${y}년 ${mo+1}월</span><button data-m="1" aria-label="다음 달" ${mon>=0?'disabled style="opacity:.3"':''}>›</button></div>
  <div class="cal">${[...'일월화수목금토'].map(d=>`<span>${d}</span>`).join('')}${'<span></span>'.repeat(b.getDay())}${ks2.map((k,i)=>{const n=S.nights[k],h=n&&n.bed!=null;return `<button data-k="${k}" ${k>c?'disabled':''} aria-label="${mo+1}월 ${i+1}일${h?` ${clock(n.bed)} 소등`:''}">${i+1}${h?(n.mo!=null?mochi(n.mo):good(n)?moonSvg(7):`<span class="late">${tv(n.bed)}</span>`):''}</button>`}).join('')}</div>
  <div class="stats"><div><b>${ns.filter(good).length}밤</b>이달 성공</div><div><b>${ns.length?tv(Math.round(avg(ns.map(n=>n.bed)))):'–'}</b>평균 소등</div><div><b>${ups.length?tv(Math.round(avg(ups))):'–'}</b>평균 기상</div><div><b>${sl.length?(avg(sl)/60).toFixed(1)+'시간':'–'}</b>평균 수면</div></div>
@@ -568,28 +671,30 @@ $('t-set').addEventListener('click',async e=>{const b=e.target.closest('button')
 
 /* ── 내일 중요한 일 ── */
 $('noteIn').oninput=()=>{const n=N(cur());n.note=$('noteIn').value;if(!n.note)delete n.note;save()};
-$('noteOk').onclick=()=>{$('note').close();done($('note').dataset.s);if(N(cur()).note)toast('내일 오늘 화면에 보여 줄게요')};$('noteX').onclick=()=>$('note').close();
+$('noteOk').onclick=()=>{$('note').close();done($('note').dataset.s)};$('noteX').onclick=()=>$('note').close();
 
 /* ── 앱이 켜져 있을 때 울리는 알림 ── */
 let rt;function ring(x){const wake=x.w,r=$('ring');clearInterval(rt);let c=0;r.hidden=false;
- r.innerHTML=`<p>${clock(x.m)}</p><h2 class="big">${esc(x.n)}</h2><div class="art">${rabbit(wake?'cheer':'yawn',S.wear)}</div><button class="btn" id="ringOk">${wake?'기상! 일어났어요':'알겠어요'}</button>`;
+ r.innerHTML=`<p>${clock(x.m)}</p><p class="hand" style="font-size:24px">${call()}~</p><h2 class="big">${esc(x.n)}</h2><div class="art">${rabbit(wake?'cheer':'yawn',S.wear)}</div><button class="btn" id="ringOk">${wake?'기상! 일어났어요':'알겠어요'}</button>`;
  const f=()=>{if(++c>(wake?90:20)){clearInterval(rt);return}play(wake?WAKE:CHIME,wake?.4:.25)};f();rt=setInterval(f,2200);
- $('ringOk').onclick=()=>{clearInterval(rt);r.hidden=true;if(wake){N(cur()).up=Math.floor(rel());save();toast(`${clock(rel())} 기상으로 기록했어요`);zt.forEach(clearTimeout);$('zzz').hidden=true}draw()}}
+ r.querySelector('.art').onclick=e=>act(wake?deal('p',PLAY):deal('c',CALM),e.currentTarget,wake?'cheer':'yawn');
+ $('ringOk').onclick=()=>{clearInterval(rt);r.hidden=true;if(!wake)return draw();N(cur()).up=Math.floor(rel());save();zt.forEach(clearTimeout);$('zzz').hidden=true;speak(hey(`잘 잤어? ${clock(rel())}에 일어났네~`),'stretch')}}
 let lm=rel(),lk=cur(),ll=-1;
 function tick(){const k=cur(),m=rel();if(k===lk&&S.snd){const n=S.nights[k]||{done:{}};
   const ev=[...S.steps.filter(s=>!n.done[s.id]&&n.bed==null).map(s=>({m:S.bed-s.off,n:s.n})),...(n.up==null?[{m:wakeOf(k),n:'일어날 시간이에요',w:1}]:[])];
   const x=ev.filter(v=>v.m>lm&&v.m<=m&&m-v.m<2).pop();if(x)ring(x)}
- lm=m;lk=k;const mi=Math.floor(m);if(mi!==ll){ll=mi;line='';if(tab==='today'&&$('zzz').hidden&&$('gift').hidden)today()}}
+ lm=m;lk=k;const mi=Math.floor(m);if(mi!==ll&&!$('rab')?.dataset.mv){ll=mi;line='';if(tab==='today'&&$('zzz').hidden&&$('gift').hidden)today()}}
 
 const TAB={today:['오늘','<path d="M12 3a9 9 0 1 0 9 11A7 7 0 0 1 12 3Z"/><path d="M6.5 13.500q1 1 2 0M11.5 16q1 1 2 0" fill="none"/>',today],book:['도감','<path d="M3 16c0-6 4-10 9-10s9 4 9 10c0 3-4 4-9 4s-9-1-9-4Z"/><path d="M8.5 13v1M15.5 13v1M11 16q1 1 2 0" fill="none"/>',book],alarm:['알람','<path d="M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6ZM10 19a2 2 0 0 0 4 0"/>',alarm],log:['기록','<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',log],set:['설정','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',sett]};
 let tab='today';
 $('tabs').innerHTML=Object.entries(TAB).map(([k,v])=>`<button data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${v[1]}</svg>${v[0]}</button>`).join('');
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){go(b.dataset.tab);bop(b.querySelector('svg'),'t')}});
 function draw(){today();if(tab!=='today')TAB[tab][2]()}
 function go(t){tab=t;document.body.dataset.tab=t;for(const k in TAB)$('t-'+k).hidden=k!==t;for(const b of $('tabs').children)b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');draw();scrollTo(0,0)}
 // 화면에 쓰는 글자의 글씨체 조각을 미리 받아, 늦게 바뀌는 글자가 없게 한다
 for(const f of ['400 16px Dongle','700 16px Dongle','700 16px Gaegu'])document.fonts?.load(f,document.documentElement.textContent).catch(()=>{});
-go('today');tick();setInterval(tick,1000);
+go('today');
+tick();setInterval(tick,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){ll=-1;tick()}});
 if('serviceWorker'in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
